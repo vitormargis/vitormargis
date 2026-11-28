@@ -1,6 +1,6 @@
 public
 !site/public/
 node_modules
-theme/vitormargis-theme
+.DS_Store
 db.json
 .DS_Store
