@@ -120,13 +120,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   @media (max-width: 640px) {
     .hero {
       align-items: flex-start;
-      padding-top: 2.5rem;
+      padding: 1.75rem 1.25rem 2rem;
+      min-height: calc(100dvh - 56px - 96px - env(safe-area-inset-bottom, 0px));
     }
 
     .hero-inner {
       flex-direction: column;
       align-items: flex-start;
       gap: 1.5rem;
+      margin-top: 0;
     }
 
     .carousel-slides {
