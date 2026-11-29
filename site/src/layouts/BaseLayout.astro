@@ -274,50 +274,91 @@ const personSchema = {
     color: var(--color-text);
   }
 
-  /* Mobile: collapse side columns */
+  /* Mobile: fixed app-style chrome */
   @media (max-width: 640px) {
     .shell {
-      grid-template-columns: 0 1fr 0;
-      grid-template-rows: 56px 1fr 48px;
-      grid-template-areas:
-        "topbar topbar topbar"
-        "content content content"
-        "sidenav sidenav socials";
+      display: block;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: 56px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
+    /* Top bar */
     .topbar {
       display: flex;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 56px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      background-color: rgba(23, 23, 23, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 30;
     }
 
-    .sidenav .logo-link,
-    .socials .wordmark {
+    /* Only the top-bar wordmark shows on mobile */
+    .shell > .wordmark,
+    .sidenav .logo-link {
       display: none;
+    }
+
+    .topbar .wordmark {
+      position: static;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Bottom nav + socials: full-width, stacked bars */
+    .sidenav,
+    .socials {
+      position: fixed;
+      left: 0;
+      right: 0;
+      margin: 0;
+      width: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0;
+      padding: 0 0.75rem;
+      background-color: rgba(16, 16, 16, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: visible;
+      z-index: 30;
     }
 
     .sidenav {
-      flex-direction: row;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      overflow-x: auto;
-      overflow-y: hidden;
-      border-top: 1px solid #1a1a1a;
-    }
-
-    .sidenav::after {
-      display: none;
+      bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+      height: 48px;
     }
 
     .socials {
-      flex-direction: row;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      justify-content: flex-end;
-      overflow: hidden;
-      border-top: 1px solid #1a1a1a;
+      bottom: 0;
+      height: calc(48px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
+    .sidenav::after,
     .socials::before {
       display: none;
+    }
+
+    .nav-link,
+    .social-link {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 0.15rem;
+      white-space: nowrap;
+    }
+
+    .content {
+      overflow: visible;
     }
   }
 </style>
